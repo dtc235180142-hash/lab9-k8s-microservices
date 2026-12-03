@@ -20,6 +20,19 @@ spec:
         command: ["sh", "-c"]
         args:
         - |
+          cat > /etc/nginx/conf.d/default.conf << 'NGXEOF'
+          server {
+              listen 80;
+              listen [::]:80;
+              location / {
+                  root /usr/share/nginx/html;
+                  index index.html;
+              }
+              location /api/ {
+                  proxy_pass http://api-svc:3000/api/;
+              }
+          }
+          NGXEOF
           cat > /usr/share/nginx/html/index.html << 'HTMLEOF'
           <!DOCTYPE html>
           <html><head>
@@ -50,7 +63,9 @@ spec:
           async function loadData(){
           document.getElementById('status').textContent='Loading...';
           try{
-          const res = await fetch('__API_URL__/api/students');
+          const cfg='__API_URL__';
+          const base=cfg.startsWith('http')?cfg:'';
+          const res=await fetch(base+'/api/students');
           const d=await res.json();
           document.getElementById('students').querySelector('tbody').innerHTML=d.data.map(s=>`<tr><td>${s.id}</td><td>${s.name}</td><td>${s.grade}</td></tr>`).join('');
           document.getElementById('status').innerHTML='Connected to API | Students: '+d.data.length+' | <b>K8s Microservices WORKING!</b>';
