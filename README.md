@@ -1,6 +1,6 @@
 # Lab 9: Kubernetes & Triển khai Microservices — Ôn tập Tổng hợp
 
-- **Sinh viên:** Phúc Nguyễn (`DTC235180142`)
+- **Sinh viên:** Nguyễn Hồng Phúc (`DTC235180142`) — Lớp `KTPM.K22B`
 - **Môn học:** Vận hành & Bảo trì Phần mềm (DevOps 2026)
 
 ## Cấu trúc thư mục
